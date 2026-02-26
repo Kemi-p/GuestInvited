@@ -8,12 +8,23 @@ import { useState } from 'react'
  *  The button should be disabled if the input is empty. 
  * Bonus: show a message like "Your list is empty!" when there are no items yet.
  */
-
+let next=0;
 function App() {
  
+const [itemName,setItemName]= useState('');
+const [listItem, setListItem]=useState<string[]>([])
 
   return (
     <>
+    <input placeholder='enter your item' value={itemName} onChange={(e) => setItemName(e.target.value)}/>
+    <button onClick={ () => {
+      setListItem([
+        ...listItem,
+        itemName
+       
+      ])
+    }}
+    >Add Item</button>
       
     </>
   )
