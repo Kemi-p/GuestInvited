@@ -21,10 +21,15 @@ const [listItem, setListItem]=useState<string[]>([])
       setListItem([
         ...listItem,
         itemName
-       
       ])
+      setItemName("");
     }}
     >Add Item</button>
+    {listItem.map(item => (
+      <li>
+        {item}
+      </li>
+    ))}
       
     </>
   )
